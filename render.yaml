@@ -1,0 +1,12 @@
+# Render.com Blueprint (free plan). New > Blueprint > select this repository.
+services:
+  - type: web
+    name: saijaku-ou
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: SNAPSHOT_KEY   # encrypts the room backups kept on phones; must stay the same across restarts
+        generateValue: true
