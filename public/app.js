@@ -229,7 +229,7 @@ function ShortResult({ S, g, canCtl }) {
 }
 
 const Totals = ({ S, g, st, label = '合計' }) => html`<div class="card"><h3>${label}</h3>${g.participants.map((p) => html`<div class="row"><div>${nm(S, p)}</div><div class="right"><b>${st.totals[p]}</b></div></div>`)}</div>`;
-const NextBtn = ({ g, st, playing }) => html`<${B} cls="pri full" dis=${!playing} onClick=${() => act({ type: 'shortAct', op: 'next', round: st.round })}>${st.round >= g.rounds ? '結果を見る' : '次のラウンドへ'}</${B}>`;
+const NextBtn = ({ g, st, playing }) => html`<${B} cls="pri full" dis=${!playing && !store.S.me.isHost} onClick=${() => act({ type: 'shortAct', op: 'next', round: st.round })}>${st.round >= g.rounds ? '結果を見る' : '次のラウンドへ'}</${B}>`;
 const RoundHdr = ({ g, st }) => html`<div class="mut">ラウンド ${st.round} / ${g.rounds}</div>`;
 
 function SimulUI({ S, g, st, playing }) {

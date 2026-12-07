@@ -238,7 +238,7 @@ function handle(room, pid, a, ctx) {
     case 'shortAct': {
       const g = room.short || fail('ゲームがありません');
       if (g.phase !== 'playing') fail('ゲームは進行中ではありません');
-      if (!g.participants.includes(pid)) fail('このゲームの参加者ではありません');
+      if (!g.participants.includes(pid) && !(isHost && a.op === 'next')) fail('このゲームの参加者ではありません');
       short.games[g.type].act(g, pid, a, makeApi(room, ctx));
       checkShortDone(room);
       return {};
@@ -261,7 +261,7 @@ function handle(room, pid, a, ctx) {
       room.short = null;
       openShort(room, pid, old.type, old.rounds, old.purpose, old.participants, ctx);
       const ng = room.short;
-      ng.mult = old.mult; ng.chance = old.chance; ng.openedBy = old.openedBy;
+      ng.mult = old.mult; ng.chance = old.chance; ng.openedBy = old.openedBy; ng.duel = old.duel;
       for (const d of declsFor(room, 'short', old.id)) d.target.id = ng.id;
       startShort(room, ctx);
       return { log: `「${old.name}」を再戦` };
