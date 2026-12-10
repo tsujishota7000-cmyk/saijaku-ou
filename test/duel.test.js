@@ -1,5 +1,8 @@
 // 下剋上 / 敗者復活戦 played as mini-games (host spectates and advances rounds).
-const { io } = require('socket.io-client');
+const { io: rawIo } = require('socket.io-client');
+// route through HTTPS_PROXY when one is set (e.g. sandboxed CI)
+const proxyOpts = process.env.HTTPS_PROXY && /^https:/.test(process.env.URL || '') ? { agent: new (require('https-proxy-agent').HttpsProxyAgent)(process.env.HTTPS_PROXY) } : {};
+const io = (u, o) => rawIo(u, { ...o, ...proxyOpts });
 const URL = process.env.URL || 'http://localhost:3000';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ok = (c, m) => { console.log(c ? 'ok -' : 'FAIL -', m); if (!c) process.exitCode = 1; };

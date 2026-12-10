@@ -1,6 +1,9 @@
 // Opens every short game in a real browser (1 browser player + 3 socket players) and checks each play screen renders without errors.
 const { chromium, devices } = require('playwright');
-const { io } = require('socket.io-client');
+const { io: rawIo } = require('socket.io-client');
+// route through HTTPS_PROXY when one is set (e.g. sandboxed CI)
+const proxyOpts = process.env.HTTPS_PROXY && /^https:/.test(process.env.URL || '') ? { agent: new (require('https-proxy-agent').HttpsProxyAgent)(process.env.HTTPS_PROXY) } : {};
+const io = (u, o) => rawIo(u, { ...o, ...proxyOpts });
 const URL = process.env.URL || 'http://localhost:3100';
 const SHOT = process.env.SHOT || __dirname + '/shots';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

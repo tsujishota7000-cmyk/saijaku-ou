@@ -13,7 +13,7 @@ const errors = [];
     const ctx = await browser.newContext({ ...devices['iPhone 13'] });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
-    p.on('console', (m) => { if (m.type() === 'error') errors.push(`${name}: ${m.text()}`); });
+    p.on('console', (m) => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_NETWORK_CHANGED/.test(m.text())) errors.push(`${name}: ${m.text()}`); });
     p.on('dialog', (d) => d.accept());
     p.name = name; p.ctx = ctx;
     return p;

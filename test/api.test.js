@@ -1,5 +1,8 @@
 // End-to-end test of the server with 4 socket clients. Run: node test/api.test.js (server must be running on PORT)
-const { io } = require('socket.io-client');
+const { io: rawIo } = require('socket.io-client');
+// route through HTTPS_PROXY when one is set (e.g. sandboxed CI)
+const proxyOpts = process.env.HTTPS_PROXY && /^https:/.test(process.env.URL || '') ? { agent: new (require('https-proxy-agent').HttpsProxyAgent)(process.env.HTTPS_PROXY) } : {};
+const io = (u, o) => rawIo(u, { ...o, ...proxyOpts });
 const URL = process.env.URL || 'http://localhost:3000';
 let n = 0;
 const assert = (c, m) => { if (!c) { console.error('FAIL:', m); process.exitCode = 1; throw new Error(m); } console.log('ok -', m); n++; };
